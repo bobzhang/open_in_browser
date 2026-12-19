@@ -1,6 +1,6 @@
 name = "bobzhang/open_in_browser"
 
-version = "0.1.3"
+version = "0.1.4"
 
 import {
   "moonbitlang/async@0.22.11",
