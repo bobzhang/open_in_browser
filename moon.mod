@@ -3,7 +3,7 @@ name = "bobzhang/open_in_browser"
 version = "0.1.3"
 
 import {
-  "moonbitlang/async@0.22.10",
+  "moonbitlang/async@0.22.11",
 }
 
 readme = "README.md"
