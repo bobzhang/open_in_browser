@@ -100,6 +100,28 @@ async test "open starts the first command that exists" {
 }
 
 ///|
+async test "the opener gets the URL as one argument" {
+  let dir = @fs.tmpdir(prefix="open-in-browser-")
+  defer (@fs.remove(dir, recursive=true) catch { _ => () })
+  let script = "\{dir}/browser"
+  @fs.write_text(
+    script,
+    "#!/bin/sh\necho noise; echo noise >&2\nprintf '%s %s' $# \"$1\" > '\{dir}/new'\nmv '\{dir}/new' '\{dir}/args'\n",
+  )
+  @fs.chmod(script, 0o755)
+  assert_eq(open(url, env={ "BROWSER": script }), Launched)
+  // The opener is not waited on.
+  let args = "\{dir}/args"
+  for _ in 0..<500 {
+    if @fs.exists(args) {
+      break
+    }
+    @async.sleep(10)
+  }
+  assert_eq(@fs.read_text(args), "1 \{url}")
+}
+
+///|
 async test "open reports a skip without starting anything" {
   match @async.platform {
     // Linux decides by display; the other platforms always have one.

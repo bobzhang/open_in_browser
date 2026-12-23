@@ -2,7 +2,7 @@
 package "bobzhang/open_in_browser"
 
 import {
-  "moonbitlang/async/types",
+  "moonbitlang/core/async/types",
   "moonbitlang/core/debug",
 }
 

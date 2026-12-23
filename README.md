@@ -7,6 +7,10 @@ Open a URL in the default web browser from a MoonBit program, on macOS, Linux
 moon add bobzhang/open_in_browser
 ```
 
+Since 0.2.0 it uses `moonbitlang/core/async`, which comes with MoonBit. A program
+that still uses the module `moonbitlang/async` needs version 0.1: the two do not
+work together.
+
 ```moonbit
 async fn main {
   match @open_in_browser.open("http://127.0.0.1:8080/") {
