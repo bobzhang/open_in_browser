@@ -1,12 +1,13 @@
 import {
-  "moonbitlang/async",
-  "moonbitlang/async/os_error",
-  "moonbitlang/async/process",
-  "moonbitlang/async/types",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/os_error",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/types",
   "moonbitlang/core/env",
 }
 
 import {
+  "moonbitlang/core/async/fs",
   "moonbitlang/core/debug",
 } for "wbtest"
 

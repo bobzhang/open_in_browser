@@ -79,6 +79,7 @@ pub fn commands(
       } else {
         Err("without a display")
       }
+    @types.Platform::.. => Err("on an unknown platform")
   }
 }
 
@@ -127,22 +128,17 @@ pub async fn open(
 ///|
 /// Start `command` detached with its output discarded.
 async fn launch(command : Array[String]) -> Result[Unit, String] {
-  let null_device = match @async.platform {
-    Windows => "NUL"
-    _ => "/dev/null"
-  }
   try {
-    let sink = @process.redirect_to_file(null_device)
-    let _ = @process.spawn_orphan(
+    let process = @process.spawn_orphan(
       command[0],
       command[1:],
-      stdout=sink,
-      stderr=sink,
+      stdout=Discard,
+      stderr=Discard,
     )
+    process.close()
     Ok(())
   } catch {
-    @os_error.OSError(_) as error if error.is_ENOENT() =>
-      Err("`\{command[0]}` not found")
+    @os_error.OsError(NotFound, ..) => Err("`\{command[0]}` not found")
     error => Err("\{error}")
   }
 }
